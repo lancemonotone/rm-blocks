@@ -1,0 +1,84 @@
+{
+  "key": "group_rm_project_fields",
+  "title": "Project Fields",
+  "fields": [
+    {
+      "key": "field_rm_project_meta",
+      "label": "Meta",
+      "name": "meta",
+      "type": "text",
+      "instructions": "Line above the title on Work cards (e.g. Architecture Firm • Replatform)."
+    },
+    {
+      "key": "field_rm_project_color",
+      "label": "Project color",
+      "name": "project_color",
+      "type": "color_picker",
+      "instructions": "Background behind the featured image on the project page. Match the image canvas color. Leave empty for no fill.",
+      "required": 0,
+      "default_value": "",
+      "enable_opacity": 0,
+      "return_format": "string",
+      "show_color_wheel": 1
+    },
+    {
+      "key": "field_rm_project_challenge",
+      "label": "Challenge",
+      "name": "challenge",
+      "type": "textarea",
+      "rows": 4,
+      "new_lines": ""
+    },
+    {
+      "key": "field_rm_project_outcome",
+      "label": "Outcome",
+      "name": "outcome",
+      "type": "textarea",
+      "rows": 4,
+      "new_lines": ""
+    },
+    {
+      "key": "field_666093d4c711a",
+      "label": "Project Gallery",
+      "name": "project_gallery",
+      "type": "gallery",
+      "instructions": "Lightbox images only. Featured image is the card thumb and must not be added here.",
+      "return_format": "array",
+      "library": "all",
+      "min": "",
+      "max": "",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": "",
+      "insert": "append",
+      "preview_size": "medium"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "project"
+      }
+    ],
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "job"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true,
+  "modified": 1789496400
+}

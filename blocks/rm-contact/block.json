@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/rm-contact",
+  "title": "Contact",
+  "category": "rm",
+  "icon": "email",
+  "description": "Contact heading, copy, and optional primary CTA.",
+  "keywords": ["contact", "cta", "portfolio"],
+  "textdomain": "rm-blocks",
+  "acf": {
+    "blockVersion": 3,
+    "mode": "auto",
+    "renderCallback": "Rm_Blocks\\Block_Renderer::render_block",
+    "renderTemplate": "template.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "jsx": true
+  }
+}

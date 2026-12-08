@@ -1,0 +1,60 @@
+{
+  "key": "group_rm_hero",
+  "title": "Hero",
+  "fields": [
+    {
+      "key": "field_rm_hero_title",
+      "label": "Heading",
+      "name": "title",
+      "type": "text"
+    },
+    {
+      "key": "field_rm_hero_text",
+      "label": "Supporting text",
+      "name": "text",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_rm_hero_actions",
+      "label": "Actions",
+      "name": "actions",
+      "type": "repeater",
+      "layout": "table",
+      "button_label": "Add action",
+      "sub_fields": [
+        {
+          "key": "field_rm_hero_action_link",
+          "label": "Link",
+          "name": "action_link",
+          "type": "link",
+          "return_format": "array"
+        },
+        {
+          "key": "field_rm_hero_action_primary",
+          "label": "Primary",
+          "name": "primary_style",
+          "type": "true_false",
+          "ui": 1,
+          "instructions": "Filled button style; leave off for outline."
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/rm-hero"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true
+}

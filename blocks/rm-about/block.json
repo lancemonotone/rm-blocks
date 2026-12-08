@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/rm-about",
+  "title": "About",
+  "category": "rm",
+  "icon": "id",
+  "description": "About heading and body copy.",
+  "keywords": ["about", "bio", "portfolio"],
+  "textdomain": "rm-blocks",
+  "acf": {
+    "blockVersion": 3,
+    "mode": "auto",
+    "renderCallback": "Rm_Blocks\\Block_Renderer::render_block",
+    "renderTemplate": "template.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "jsx": true
+  }
+}

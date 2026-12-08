@@ -1,0 +1,38 @@
+{
+  "key": "group_rm_about",
+  "title": "About",
+  "fields": [
+    {
+      "key": "field_rm_about_title",
+      "label": "Heading",
+      "name": "title",
+      "type": "text"
+    },
+    {
+      "key": "field_rm_about_text",
+      "label": "Body",
+      "name": "text",
+      "type": "wysiwyg",
+      "tabs": "all",
+      "toolbar": "basic",
+      "media_upload": 0,
+      "delay": 0,
+      "instructions": "Use paragraphs and links as needed. Buttons: [rm_button url=\"/path/\"]Label[/rm_button] or add primary=\"1\" for the filled style."
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/rm-about"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true
+}

@@ -1,0 +1,58 @@
+{
+  "key": "group_rm_process",
+  "title": "Process",
+  "fields": [
+    {
+      "key": "field_rm_process_title",
+      "label": "Heading",
+      "name": "title",
+      "type": "text"
+    },
+    {
+      "key": "field_rm_process_items",
+      "label": "Steps",
+      "name": "items",
+      "type": "repeater",
+      "layout": "block",
+      "button_label": "Add step",
+      "sub_fields": [
+        {
+          "key": "field_rm_process_item_step",
+          "label": "Step index",
+          "name": "item_step",
+          "type": "text",
+          "instructions": "Shown before the title (e.g. 01.)."
+        },
+        {
+          "key": "field_rm_process_item_title",
+          "label": "Title",
+          "name": "item_title",
+          "type": "text"
+        },
+        {
+          "key": "field_rm_process_item_text",
+          "label": "Description",
+          "name": "item_text",
+          "type": "textarea",
+          "rows": 4,
+          "new_lines": ""
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/rm-process"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true
+}

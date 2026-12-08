@@ -1,0 +1,42 @@
+{
+  "key": "group_rm_page_gallery",
+  "title": "Page Gallery",
+  "fields": [
+    {
+      "key": "field_rm_page_gallery",
+      "label": "Gallery",
+      "name": "page_gallery",
+      "type": "gallery",
+      "instructions": "Masonry gallery with Fancybox. Used on Photography (and any page that needs the same presentation).",
+      "return_format": "array",
+      "library": "all",
+      "min": "",
+      "max": "",
+      "min_width": "",
+      "min_height": "",
+      "min_size": "",
+      "max_width": "",
+      "max_height": "",
+      "max_size": "",
+      "mime_types": "",
+      "insert": "append",
+      "preview_size": "medium"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "page"
+      }
+    ]
+  ],
+  "menu_order": 10,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true,
+  "modified": 1758050000
+}

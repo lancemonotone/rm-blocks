@@ -1,0 +1,67 @@
+{
+  "key": "group_rm_creative",
+  "title": "Creative",
+  "fields": [
+    {
+      "key": "field_rm_creative_title",
+      "label": "Heading",
+      "name": "title",
+      "type": "text"
+    },
+    {
+      "key": "field_rm_creative_text",
+      "label": "Intro",
+      "name": "text",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_rm_creative_items",
+      "label": "Practices",
+      "name": "items",
+      "type": "repeater",
+      "layout": "block",
+      "button_label": "Add practice",
+      "sub_fields": [
+        {
+          "key": "field_rm_creative_item_title",
+          "label": "Title",
+          "name": "item_title",
+          "type": "text"
+        },
+        {
+          "key": "field_rm_creative_item_link",
+          "label": "Link",
+          "name": "item_link",
+          "type": "link",
+          "return_format": "array",
+          "instructions": "Optional. Omit until a real destination exists."
+        },
+        {
+          "key": "field_rm_creative_item_text",
+          "label": "Description",
+          "name": "item_text",
+          "type": "textarea",
+          "rows": 4,
+          "new_lines": ""
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/rm-creative"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true
+}

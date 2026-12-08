@@ -1,0 +1,51 @@
+{
+  "key": "group_rm_services",
+  "title": "Services",
+  "fields": [
+    {
+      "key": "field_rm_services_title",
+      "label": "Heading",
+      "name": "title",
+      "type": "text"
+    },
+    {
+      "key": "field_rm_services_items",
+      "label": "Services",
+      "name": "items",
+      "type": "repeater",
+      "layout": "block",
+      "button_label": "Add service",
+      "sub_fields": [
+        {
+          "key": "field_rm_services_item_title",
+          "label": "Title",
+          "name": "item_title",
+          "type": "text"
+        },
+        {
+          "key": "field_rm_services_item_text",
+          "label": "Description",
+          "name": "item_text",
+          "type": "textarea",
+          "rows": 4,
+          "new_lines": ""
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/rm-services"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true
+}

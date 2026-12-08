@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/rm-process",
+  "title": "Process",
+  "category": "rm",
+  "icon": "editor-ol",
+  "description": "Process steps grid using shared ruled cards.",
+  "keywords": [
+    "process",
+    "steps",
+    "portfolio"
+  ],
+  "textdomain": "rm-blocks",
+  "acf": {
+    "blockVersion": 3,
+    "mode": "auto",
+    "renderCallback": "Rm_Blocks\\Block_Renderer::render_block",
+    "renderTemplate": "template.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "jsx": true
+  }
+}

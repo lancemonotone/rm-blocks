@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/rm-services",
+  "title": "Services",
+  "category": "rm",
+  "icon": "admin-tools",
+  "description": "Technical services grid of title and description cards.",
+  "keywords": [
+    "services",
+    "offerings",
+    "portfolio"
+  ],
+  "textdomain": "rm-blocks",
+  "acf": {
+    "blockVersion": 3,
+    "mode": "auto",
+    "renderCallback": "Rm_Blocks\\Block_Renderer::render_block",
+    "renderTemplate": "template.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "jsx": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "key": "group_rm_work",
+  "title": "Work",
+  "fields": [
+    {
+      "key": "field_rm_work_title",
+      "label": "Heading",
+      "name": "title",
+      "type": "text"
+    },
+    {
+      "key": "field_rm_work_instructions",
+      "label": "Instructions",
+      "name": "instructions",
+      "type": "text",
+      "instructions": "Short hint beside the heading (e.g. Image for gallery · Card for details)."
+    },
+    {
+      "key": "field_rm_work_projects",
+      "label": "Projects",
+      "name": "projects",
+      "type": "relationship",
+      "post_type": [
+        "project"
+      ],
+      "filters": [
+        "search"
+      ],
+      "return_format": "object",
+      "min": 0,
+      "max": "",
+      "elements": [
+        "featured_image"
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/rm-work"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true
+}
