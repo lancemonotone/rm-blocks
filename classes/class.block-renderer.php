@@ -21,33 +21,27 @@ final class Block_Renderer {
 	 * @param int|string           $post_id    Post ID.
 	 */
 	public static function render_block( $block, $content = '', $is_preview = false, $post_id = 0 ): void {
-		if ( ! is_array( $block ) ) {
+		if ( ! is_array( $block ) || ! function_exists( 'acf_register_block_type' ) ) {
 			return;
 		}
 
-		$path = isset( $block['path'] ) ? (string) $block['path'] : '';
-		if ( '' === $path ) {
-			$name = isset( $block['name'] ) ? (string) $block['name'] : '';
-			if ( str_starts_with( $name, 'acf/' ) ) {
-				$slug = substr( $name, 4 );
-				$path = RM_BLOCKS_PATH . 'blocks/' . $slug;
-			}
+		$name = $block['name'] ?? '';
+		if ( ! is_string( $name ) || ! preg_match( '~^acf/(rm-[a-z0-9-]+)$~D', $name, $matches ) ) {
+			return;
 		}
-		if ( '' === $path || ! is_dir( $path ) ) {
+
+		$root = realpath( RM_BLOCKS_PATH . 'blocks' );
+		$path = false !== $root ? $root . DIRECTORY_SEPARATOR . $matches[1] : '';
+		if ( '' === $path || ! is_file( $path . '/block.json' ) ) {
 			return;
 		}
 
 		$is_editor = $is_preview && is_admin();
-		$template  = $is_editor ? 'template-editor.php' : 'template.php';
+		$template  = $is_editor && is_file( $path . '/template-editor.php' ) ? 'template-editor.php' : 'template.php';
 
-		$template_path = rtrim( $path, '/\\' ) . '/' . $template;
-
-		if ( ! file_exists( $template_path ) ) {
-			$template      = 'template.php';
-			$template_path = rtrim( $path, '/\\' ) . '/' . $template;
-			if ( ! file_exists( $template_path ) ) {
-				return;
-			}
+		$template_path = realpath( $path . '/' . $template );
+		if ( false === $template_path || dirname( $template_path ) !== $path || ! is_file( $template_path ) || ! is_readable( $template_path ) ) {
+			return;
 		}
 
 		include $template_path;

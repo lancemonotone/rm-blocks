@@ -117,45 +117,47 @@ final class Button_Shortcode {
 	}
 
 	/**
-	 * Keep adjacent `.btn` anchors in a single `<p>` (no wrapper div).
+	 * Coalesce paragraphs and legacy groups containing only RM buttons.
 	 *
 	 * Theme CSS (`p:has(> .btn)`) applies flex + gap; whitespace between anchors is stripped.
 	 */
 	public static function coalesce_adjacent_buttons( string $html ): string {
-		if ( '' === $html || ! str_contains( $html, 'btn' ) ) {
+		if ( ! str_contains( $html, 'data-rm-button="1"' ) ) {
 			return $html;
 		}
 
-		$btn_full = '<a\b[^>]*\bclass="[^"]*\bbtn\b[^"]*"[^>]*>.*?<\/a>';
+		$button    = '<a class="btn(?: btn-primary)?" data-rm-button="1" href="[^"]*"(?: target="[^"]*")?(?: rel="[^"]*")?>[^<]*</a>';
+		$spacing   = '(?:\s|&nbsp;)*';
+		$run       = $button . '(?:' . $spacing . $button . ')*';
+		$paragraph = '<p>' . $spacing . $run . $spacing . '</p>';
+		$pattern   = '~<!--.*?(?:-->|$)|<(script|style|textarea|title|pre|code)\b[^>]*>.*?(?:</\1\s*>|$)'
+			. '|(?P<group><div class="button-group">' . $spacing . $run . $spacing . '</div>'
+			. '|' . $paragraph . '(?:\s*' . $paragraph . ')*)'
+			. '|<(?:[^"\'<>]|"[^"]*"|\'[^\']*\')+>~is';
 
-		// Legacy `.button-group` divs → `<p>` (same CSS contract).
-		$html = (string) preg_replace(
-			'/<div class="button-group">(.*?)<\/div>/is',
-			'<p>$1</p>',
-			$html
-		);
-
-		// Consecutive button-only paragraphs → one `<p>`.
-		$p_run = '/(?:<p(?:\s[^>]*)?>\s*' . $btn_full . '\s*<\/p>\s*){2,}/is';
-		$html  = (string) preg_replace_callback(
-			$p_run,
-			static function ( array $m ) use ( $btn_full ): string {
-				if ( ! preg_match_all( '/' . $btn_full . '/is', $m[0], $found ) ) {
-					return $m[0];
+		$failed  = false;
+		$updated = preg_replace_callback(
+			$pattern,
+			static function ( array $match ) use ( $button, &$failed ): string {
+				if ( empty( $match['group'] ) ) {
+					return $match[0];
 				}
-				return '<p>' . implode( '', $found[0] ) . '</p>';
+
+				$count = preg_match_all( '~' . $button . '~i', $match[0], $buttons );
+				if ( false === $count ) {
+					$failed = true;
+					return $match[0];
+				}
+				if ( ! $count || ( 1 === $count && str_starts_with( $match[0], '<p>' ) ) ) {
+					return $match[0];
+				}
+
+				return '<p>' . implode( '', $buttons[0] ) . '</p>';
 			},
 			$html
 		);
 
-		// Strip whitespace / &nbsp; between sibling buttons inside a paragraph.
-		$html = (string) preg_replace(
-			'/(<\/a>)(?:\s|&nbsp;)+(?=<a\b[^>]*\bclass="[^"]*\bbtn\b)/i',
-			'$1',
-			$html
-		);
-
-		return $html;
+		return $failed || null === $updated ? $html : $updated;
 	}
 
 	/**
@@ -198,7 +200,7 @@ final class Button_Shortcode {
 			$rel = 'noopener noreferrer';
 		}
 
-		$html  = '<a class="' . esc_attr( implode( ' ', $classes ) ) . '" href="' . esc_url( $url ) . '"';
+		$html  = '<a class="' . esc_attr( implode( ' ', $classes ) ) . '" data-rm-button="1" href="' . esc_url( $url ) . '"';
 		if ( '' !== $target ) {
 			$html .= ' target="' . esc_attr( $target ) . '"';
 		}

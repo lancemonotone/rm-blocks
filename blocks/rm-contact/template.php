@@ -25,9 +25,10 @@ if ( $form_id > 0 && shortcode_exists( 'contact-form-7' ) ) {
 	$form_html = trim( $form_html );
 }
 
-$has_content = '' !== $title || '' !== $text || '' !== $form_html;
+$has_content      = '' !== $title || '' !== $text || '' !== $form_html;
+$show_form_notice = ! empty( $is_preview ) && $form_id > 0 && '' === $form_html;
 
-if ( ! $has_content ) {
+if ( ! $has_content && ! $show_form_notice ) {
 	if ( ! empty( $is_preview ) ) {
 		echo '<p class="rm-block-empty">', esc_html__( 'Add contact copy and select a Contact Form 7 form.', 'rm-blocks' ), '</p>';
 	}
@@ -47,7 +48,7 @@ Block_Shell::open( $block, 'contact', $heading_id );
 		<div class="contact-form">
 			<?php echo $form_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CF7 shortcode HTML. ?>
 		</div>
-	<?php elseif ( ! empty( $is_preview ) && $form_id > 0 ) : ?>
+	<?php elseif ( $show_form_notice ) : ?>
 		<p class="rm-block-empty"><?php echo esc_html__( 'Contact Form 7 is inactive or the form could not be rendered.', 'rm-blocks' ); ?></p>
 	<?php endif; ?>
 <?php

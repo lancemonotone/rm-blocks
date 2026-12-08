@@ -29,12 +29,18 @@ final class Project_Card {
 	 *   tech: list<string>
 	 * }|null
 	 */
-	public static function from_post( \WP_Post $project_post ): ?array {
+	public static function from_post( \WP_Post $project_post, bool $is_preview = false ): ?array {
 		if ( 'project' !== $project_post->post_type ) {
 			return null;
 		}
 
 		$project_id = (int) $project_post->ID;
+		if ( 'publish' !== $project_post->post_status || '' !== $project_post->post_password ) {
+			if ( ! $is_preview || ! current_user_can( 'edit_post', $project_id ) ) {
+				return null;
+			}
+		}
+
 		$permalink  = get_permalink( $project_post );
 		$card_title = get_the_title( $project_post );
 		if ( ! is_string( $permalink ) || '' === $permalink || '' === $card_title ) {
@@ -102,7 +108,7 @@ final class Project_Card {
 		}
 
 		$thumb_alt = (string) get_post_meta( $thumbnail_id, '_wp_attachment_image_alt', true );
-		$group     = 'gallery-' . $project_id;
+		$group     = wp_unique_id( 'gallery-' . $project_id . '-' );
 		$lightbox  = array();
 
 		foreach ( $gallery as $image ) {

@@ -66,14 +66,14 @@ final class Block_Shell {
 	}
 
 	/**
-	 * Stable heading id for aria-labelledby (unique per block instance).
+	 * Heading ID for this render's aria-labelledby reference.
 	 *
 	 * @param array<string, mixed> $block       Block instance.
 	 * @param string               $layout_slug Layout key.
 	 */
 	public static function heading_id( array $block, string $layout_slug ): string {
-		$base = ! empty( $block['id'] ) ? (string) $block['id'] : 'rm-' . $layout_slug;
-		return sanitize_html_class( $base ) . '-heading';
+		$base = sanitize_html_class( (string) ( $block['id'] ?? '' ) );
+		return wp_unique_id( ( '' !== $base ? $base : 'rm-' . $layout_slug ) . '-heading-' );
 	}
 
 	public static function close(): void {
