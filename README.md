@@ -8,7 +8,7 @@ A collection of custom ACF Blocks I built for my portfolio site, [rusmiller.com]
 
 Before Gutenberg matured, I built a modular page builder using ACF Flexible Content in my [Monotone Flex Theme](https://github.com/lancemonotone/monotone-flex-theme). Each layout had its own fields, PHP template, and assets. Editors could assemble a page without having to think about the underlying markup.
 
-RM Blocks carries that same idea into the WordPress block editor. ACF Blocks lets me define the editing interface with fields and render the front end in PHP, while taking advantage of the native block editing experience.
+RM Blocks carries that same idea into the WordPress block editor. ACF Blocks let me define the editing interface with fields and render the front end in PHP, while taking advantage of the native block editing experience.
 
 This time, the blocks live in a plugin rather than in the theme. The plugin owns the content structure and markup; the theme decides how it all looks.
 
