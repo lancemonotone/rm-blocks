@@ -1,18 +1,76 @@
 # RM Blocks
 
-RM Blocks provides the Hero, About, Services, Work, Process, Creative and Contact blocks for the portfolio site. It also provides the Project post type and fields, project cards, gallery markup and the `rm_button` shortcode.
+A collection of custom ACF Blocks I built for my portfolio site, [rusmiller.com](https://rusmiller.com/).
 
-## Requirements
+## From Flexible Content to blocks
 
-- WordPress 6.5 or later and PHP 8.0 or later.
-- ACF Pro 6.6 or later for ACF Blocks v3, repeaters, relationships and galleries. If Pro is inactive, RM blocks are unavailable until it is reactivated. Saved block content stays in the post.
-- Contact Form 7 is optional and supplies the form selected in the Contact block.
-- Easy Fancybox is optional and supplies the lightbox used by the gallery links.
+Before Gutenberg matured, I built a modular page builder using ACF Flexible Content in my [Monotone Flex Theme](https://github.com/lancemonotone/monotone-flex-theme). Each layout had its own fields, PHP template, and assets. Editors could assemble a page without having to think about the underlying markup.
 
-The plugin owns block registration, fields and markup. The `rm-portfolio` theme provides the layout, typography, spacing, buttons, Work carousel behavior and Fancybox styling and configuration. The theme also uses the plugin's card and gallery renderers in its archive and page templates.
+RM Blocks carries that same idea into the WordPress block editor. ACF Blocks lets me define the editing interface with fields and render the front end in PHP, while taking advantage of the native block editing experience.
 
-ACF loads shared settings from `acf-json/`. RM-owned configuration saves are routed there by key. Built-in block field groups come from their `blocks/*/fields.json` files unless ACF already loaded that key.
+This time, the blocks live in a plugin rather than in the theme. The plugin owns the content structure and markup; the theme decides how it all looks.
+
+## The blocks
+
+| Block | Purpose |
+| --- | --- |
+| Hero | Page heading, introductory copy, and calls to action |
+| About | Heading and rich text |
+| Work | A selection of projects from the Project post type |
+| Services | Services and their descriptions |
+| Process | Steps in a working process |
+| Creative | A section for creative pursuits |
+| Contact | Contact information and an optional Contact Form 7 form |
+
+The plugin also includes the Project post type and its custom fields, reusable project card and gallery renderers, and an `[rm_button]` shortcode with TinyMCE and Quicktags controls.
+
+## How it works
+
+Each block lives in its own directory. For example:
+
+```text
+blocks/rm-hero/
+  block.json
+  fields.json
+  template.php
+  template-editor.php
+  class.block.php
+```
+
+- `block.json` defines the block and its editor support.
+- `fields.json` defines its ACF fields.
+- `template.php` renders the block.
+- `template-editor.php` is optional and allows a different editor preview.
+- `class.block.php` is optional and provides a place for block-specific hooks.
+
+The plugin discovers block directories automatically. A shared renderer selects the appropriate template, and a field group loader registers the associated ACF fields. Shared field groups and the Project post type are stored in `acf-json/`; the plugin routes saves for its own configurations there without changing other ACF save paths.
+
+Adding another block follows the same directory convention. There's no central list of blocks to maintain for registration, and no npm build step required.
+
+## Requirements and installation
+
+- WordPress 6.5+ and PHP 8.0+.
+- [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/pro/) 6.6+ for ACF Blocks v3, repeaters, relationships, and galleries.
+- [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) is optional for the Contact block.
+- Easy Fancybox is optional for gallery lightboxes.
+
+Place the plugin in `wp-content/plugins/rm-blocks/`, activate ACF Pro and RM Blocks, then look for the RM category in the block inserter.
+
+If ACF Pro is deactivated, the blocks become unavailable until it is reactivated. Existing block content remains in the post.
+
+## A note on styling
+
+I built these blocks alongside my `rm-portfolio` theme. The theme provides the layout, typography, spacing, button styles, Work carousel behavior, and Fancybox integration. It also uses the plugin's project card and gallery renderers in its own templates.
+
+The blocks can be registered with other block-enabled themes, but those themes will need to provide their own styling and any corresponding interactive behavior. I prefer to keep those presentation decisions in the theme rather than have the plugin impose a design.
 
 ## Regression checks
 
-Run `php tests/reliability.php` and `php tests/reliability.php --without-acf` from the plugin directory. The checks use stand-ins for WordPress and ACF and run without a database.
+From the plugin directory:
+
+```bash
+php tests/reliability.php
+php tests/reliability.php --without-acf
+```
+
+These standalone checks use lightweight WordPress and ACF stand-ins and do not require a database. They cover dependency handling, ACF configuration isolation, project visibility, template resolution, repeated block identifiers, empty repeaters, and shortcode markup transformations. They complement, rather than replace, testing in the WordPress editor and browser.
