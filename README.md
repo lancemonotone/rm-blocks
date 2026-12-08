@@ -2,6 +2,8 @@
 
 A collection of custom ACF Blocks I built for my portfolio site, [rusmiller.com](https://rusmiller.com/).
 
+![Portfolio homepage in the WordPress editor with List View, the Hero preview, and the expanded ACF field editor](docs/images/block-editor.webp)
+
 ## From Flexible Content to blocks
 
 Before Gutenberg matured, I built a modular page builder using ACF Flexible Content in my [Monotone Flex Theme](https://github.com/lancemonotone/monotone-flex-theme). Each layout had its own fields, PHP template, and assets. Editors could assemble a page without having to think about the underlying markup.
@@ -21,6 +23,8 @@ This time, the blocks live in a plugin rather than in the theme. The plugin owns
 | Process | Steps in a working process |
 | Creative | A section for creative pursuits |
 | Contact | Contact information and an optional Contact Form 7 form |
+
+![WordPress block inserter showing all seven blocks in the RM category alongside the portfolio homepage preview](docs/images/block-inserter.webp)
 
 The plugin also includes the Project post type and its custom fields, reusable project card and gallery renderers, and an `[rm_button]` shortcode with TinyMCE and Quicktags controls.
 
