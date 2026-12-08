@@ -74,3 +74,7 @@ php tests/reliability.php --without-acf
 ```
 
 These standalone checks use lightweight WordPress and ACF stand-ins and do not require a database. They cover dependency handling, ACF configuration isolation, project visibility, template resolution, repeated block identifiers, empty repeaters, and shortcode markup transformations. They complement, rather than replace, testing in the WordPress editor and browser.
+
+## License
+
+RM Blocks is licensed under [GPL-2.0-or-later](LICENSE).
