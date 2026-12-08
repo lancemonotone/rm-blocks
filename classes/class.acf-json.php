@@ -15,7 +15,21 @@ namespace Rm_Blocks;
 final class Acf_Json {
 
 	public static function init(): void {
-		add_filter( 'acf/settings/save_json', array( self::class, 'save_json_path' ) );
+		$keys = array(
+			'group_rm_page_gallery',
+			'group_rm_project_fields',
+			'post_type_rm_project',
+			'group_rm_about',
+			'group_rm_contact',
+			'group_rm_creative',
+			'group_rm_hero',
+			'group_rm_process',
+			'group_rm_services',
+			'group_rm_work',
+		);
+		foreach ( $keys as $key ) {
+			add_filter( 'acf/settings/save_json/key=' . $key, array( self::class, 'dir' ) );
+		}
 		add_filter( 'acf/settings/load_json', array( self::class, 'load_json_paths' ) );
 	}
 
@@ -24,19 +38,13 @@ final class Acf_Json {
 	}
 
 	/**
-	 * @param string $path Default ACF save path.
-	 */
-	public static function save_json_path( string $path ): string {
-		unset( $path );
-		return self::dir();
-	}
-
-	/**
 	 * @param array<int, string> $paths Existing load paths.
 	 * @return array<int, string>
 	 */
 	public static function load_json_paths( array $paths ): array {
-		$paths[] = self::dir();
+		if ( ! in_array( self::dir(), $paths, true ) ) {
+			$paths[] = self::dir();
+		}
 		return $paths;
 	}
 }

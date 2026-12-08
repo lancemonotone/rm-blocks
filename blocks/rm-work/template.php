@@ -25,7 +25,7 @@ $cards = array();
 foreach ( $projects as $project ) {
 	if ( $project instanceof WP_Post ) {
 		$project_post = $project;
-	} elseif ( is_numeric( $project ) ) {
+	} elseif ( is_numeric( $project ) && (int) $project > 0 ) {
 		$project_post = get_post( (int) $project );
 	} else {
 		continue;
@@ -35,7 +35,7 @@ foreach ( $projects as $project ) {
 		continue;
 	}
 
-	$card = Project_Card::from_post( $project_post );
+	$card = Project_Card::from_post( $project_post, (bool) $is_preview );
 	if ( null === $card ) {
 		continue;
 	}

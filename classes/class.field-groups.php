@@ -14,44 +14,16 @@ namespace Rm_Blocks;
  */
 final class Field_Groups {
 
-	/**
-	 * @var array<string, true>
-	 */
-	private array $registered_groups = array();
-
 	public function __construct() {
 		add_action( 'acf/init', array( $this, 'register_field_groups' ), 20 );
 	}
 
 	public function register_field_groups(): void {
-		if ( ! function_exists( 'acf_add_local_field_group' ) ) {
+		if ( ! function_exists( 'acf_register_block_type' ) ) {
 			return;
 		}
 
-		$this->register_plugin_field_groups();
 		$this->register_block_fields();
-	}
-
-	private function register_plugin_field_groups(): void {
-		$dirs = array(
-			RM_BLOCKS_PATH . 'acf',
-			RM_BLOCKS_PATH . 'acf-json',
-		);
-
-		foreach ( $dirs as $acf_dir ) {
-			if ( ! is_dir( $acf_dir ) ) {
-				continue;
-			}
-
-			$files = glob( $acf_dir . '/group_*.json' );
-			if ( ! is_array( $files ) ) {
-				continue;
-			}
-
-			foreach ( $files as $file ) {
-				$this->register_field_group_file( $file );
-			}
-		}
 	}
 
 	private function register_block_fields(): void {
@@ -105,12 +77,11 @@ final class Field_Groups {
 		}
 
 		$key = (string) $fields_config['key'];
-		if ( isset( $this->registered_groups[ $key ] ) ) {
+		if ( acf_is_local_field_group( $key ) ) {
 			return;
 		}
 
 		acf_add_local_field_group( $fields_config );
-		$this->registered_groups[ $key ] = true;
 	}
 }
 
