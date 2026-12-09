@@ -122,6 +122,12 @@ function get_post( $id ) { return $GLOBALS['posts'][ $id ] ?? null; }
 function get_post_meta( ...$args ) { return ''; }
 function get_the_terms( ...$args ) { return false; }
 function wp_get_attachment_image( ...$args ) { return '<img src="/thumbnail.jpg" alt="">'; }
+function sanitize_hex_color( $color ) {
+	if ( ! is_string( $color ) ) {
+		return null;
+	}
+	return preg_match( '/^#([0-9A-Fa-f]{3}){1,2}$/', $color ) ? $color : null;
+}
 
 run_hook( 'init' );
 check( 7 === count( $GLOBALS['registered_blocks'] ), 'ACF blocks missing' );
@@ -162,6 +168,7 @@ $GLOBALS['field_reads'] = array();
 $html = $render();
 check( array( 1 ) === array_values( array_unique( $GLOBALS['field_reads'] ) ), 'Public render read restricted project metadata' );
 check( str_contains( $html, '/gallery-1.jpg' ) && str_contains( $html, 'Project &lt;title&gt;' ), 'Public card or output escaping is missing' );
+check( ! str_contains( $html, 'has-project-color' ), 'Invalid project color leaked onto cards' );
 check( str_contains( $html, 'Gallery &lt;caption&gt;' ) && str_contains( $html, 'Work &amp; projects' ), 'Caption or heading is unescaped' );
 check( ! str_contains( $render( true ), '/gallery-2.jpg' ), 'Unauthorized preview exposed a draft' );
 $GLOBALS['can_edit_project'] = true;

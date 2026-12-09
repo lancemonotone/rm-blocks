@@ -62,6 +62,10 @@ Place the plugin in `wp-content/plugins/rm-blocks/`, activate ACF Pro and RM Blo
 
 If ACF Pro is deactivated, the blocks become unavailable until it is reactivated. Existing block content remains in the post.
 
+## Deploy
+
+Pushing `main` (or running the Deploy plugin workflow by hand) uploads the plugin to rusmiller.com over FTP. GitHub Actions secrets `FTP_SERVER`, `FTP_USERNAME`, and `FTP_PASSWORD` must be set on this repo. Do not FTP the plugin by hand.
+
 ## A note on styling
 
 I built these blocks alongside my `rm-portfolio` theme. The theme provides the layout, typography, spacing, button styles, Work carousel behavior, and Fancybox integration. It also uses the plugin's project card and gallery renderers in its own templates.

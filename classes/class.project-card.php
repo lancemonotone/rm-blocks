@@ -26,7 +26,8 @@ final class Project_Card {
 	 *   outcome: string,
 	 *   thumbnail_id: int,
 	 *   gallery: array<int, mixed>,
-	 *   tech: list<string>
+	 *   tech: list<string>,
+	 *   project_color: string
 	 * }|null
 	 */
 	public static function from_post( \WP_Post $project_post, bool $is_preview = false ): ?array {
@@ -80,16 +81,26 @@ final class Project_Card {
 			}
 		}
 
+		$project_color = '';
+		$raw_color     = function_exists( 'get_field' ) ? get_field( 'project_color', $project_id ) : '';
+		if ( is_string( $raw_color ) && '' !== $raw_color && function_exists( 'sanitize_hex_color' ) ) {
+			$sanitized = sanitize_hex_color( $raw_color );
+			if ( is_string( $sanitized ) && '' !== $sanitized ) {
+				$project_color = $sanitized;
+			}
+		}
+
 		return array(
-			'id'           => $project_id,
-			'permalink'    => $permalink,
-			'title'        => $card_title,
-			'meta'         => $meta,
-			'challenge'    => $challenge,
-			'outcome'      => $outcome,
-			'thumbnail_id' => $thumbnail_id,
-			'gallery'      => $gallery,
-			'tech'         => $tech_names,
+			'id'            => $project_id,
+			'permalink'     => $permalink,
+			'title'         => $card_title,
+			'meta'          => $meta,
+			'challenge'     => $challenge,
+			'outcome'       => $outcome,
+			'thumbnail_id'  => $thumbnail_id,
+			'gallery'       => $gallery,
+			'tech'          => $tech_names,
+			'project_color' => $project_color,
 		);
 	}
 
@@ -231,37 +242,50 @@ final class Project_Card {
 	 *   outcome: string,
 	 *   thumbnail_id: int,
 	 *   gallery: array<int, mixed>,
-	 *   tech: list<string>
+	 *   tech: list<string>,
+	 *   project_color: string
 	 * } $card Card payload from {@see from_post()}.
 	 */
 	public static function render( array $card ): void {
+		$project_color = isset( $card['project_color'] ) ? (string) $card['project_color'] : '';
+		$classes       = array( 'work-card' );
+		$style         = '';
+		if ( '' !== $project_color ) {
+			$classes[] = 'has-project-color';
+			$style     = '--project-color:' . $project_color;
+		}
 		?>
-		<article class="work-card">
+		<article
+			class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>"
+			<?php echo '' !== $style ? ' style="' . esc_attr( $style ) . '"' : ''; ?>
+		>
 			<a class="work-card-link" href="<?php echo esc_url( $card['permalink'] ); ?>" aria-label="<?php echo esc_attr( $card['title'] ); ?>"></a>
 			<?php self::render_media( (int) $card['thumbnail_id'], $card['gallery'], (int) $card['id'], $card['title'] ); ?>
-			<span class="work-meta"><?php echo esc_html( $card['meta'] ); ?></span>
-			<h3><?php echo esc_html( $card['title'] ); ?></h3>
-			<p class="work-challenge">
-				<?php if ( '' !== $card['challenge'] ) : ?>
-					<strong><?php echo esc_html__( 'Challenge:', 'rm-blocks' ); ?></strong>
-					<?php echo ' ' . esc_html( $card['challenge'] ); ?>
+			<div class="work-card-body">
+				<span class="work-meta"><?php echo esc_html( $card['meta'] ); ?></span>
+				<h3><?php echo esc_html( $card['title'] ); ?></h3>
+				<p class="work-challenge">
+					<?php if ( '' !== $card['challenge'] ) : ?>
+						<strong><?php echo esc_html__( 'Challenge:', 'rm-blocks' ); ?></strong>
+						<?php echo ' ' . esc_html( $card['challenge'] ); ?>
+					<?php endif; ?>
+				</p>
+				<p class="work-outcome">
+					<?php if ( '' !== $card['outcome'] ) : ?>
+						<strong><?php echo esc_html__( 'Outcome:', 'rm-blocks' ); ?></strong>
+						<?php echo ' ' . esc_html( $card['outcome'] ); ?>
+					<?php endif; ?>
+				</p>
+				<?php if ( $card['tech'] ) : ?>
+					<ul class="tech-list">
+						<?php foreach ( $card['tech'] as $tech_name ) : ?>
+							<li><?php echo esc_html( $tech_name ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				<?php else : ?>
+					<ul class="tech-list" aria-hidden="true"></ul>
 				<?php endif; ?>
-			</p>
-			<p class="work-outcome">
-				<?php if ( '' !== $card['outcome'] ) : ?>
-					<strong><?php echo esc_html__( 'Outcome:', 'rm-blocks' ); ?></strong>
-					<?php echo ' ' . esc_html( $card['outcome'] ); ?>
-				<?php endif; ?>
-			</p>
-			<?php if ( $card['tech'] ) : ?>
-				<ul class="tech-list">
-					<?php foreach ( $card['tech'] as $tech_name ) : ?>
-						<li><?php echo esc_html( $tech_name ); ?></li>
-					<?php endforeach; ?>
-				</ul>
-			<?php else : ?>
-				<ul class="tech-list" aria-hidden="true"></ul>
-			<?php endif; ?>
+			</div>
 		</article>
 		<?php
 	}
