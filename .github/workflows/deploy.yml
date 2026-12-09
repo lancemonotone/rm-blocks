@@ -7,33 +7,24 @@ on:
   workflow_dispatch:
 
 jobs:
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - name: PHP syntax
-        run: |
-          find . -name '*.php' \
-            -not -path './node_modules/*' \
-            -not -path './.git/*' \
-            -print0 | xargs -0 -n1 php -l
-      - name: Reliability checks
-        run: |
-          php tests/reliability.php
-          php tests/reliability.php --without-acf
+  validate:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/validate.yml
 
   deploy:
-    needs: lint
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: validate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Sync via FTP
+      - name: Sync via explicit FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: sv51.byethost51.org
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
+          protocol: ftps
+          security: strict
           port: 21
           server-dir: /public_html/wp-content/plugins/rm-blocks/
           exclude: |

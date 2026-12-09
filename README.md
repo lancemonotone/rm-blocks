@@ -64,7 +64,7 @@ If ACF Pro is deactivated, the blocks become unavailable until it is reactivated
 
 ## Deploy
 
-Pushing `main` (or running the Deploy plugin workflow by hand) uploads the plugin to rusmiller.com over FTP. GitHub Actions secrets `FTP_SERVER`, `FTP_USERNAME`, and `FTP_PASSWORD` must be set on this repo. Do not FTP the plugin by hand.
+Pushing `main` (or running the Deploy plugin workflow manually from `main`) runs validation and deploys the plugin to rusmiller.com using explicit FTPS with strict certificate verification. The workflow uses the `FTP_USERNAME` and `FTP_PASSWORD` GitHub Actions secrets. See the [deployment notes](docs/secure-deployment.md). Deploy the plugin through GitHub Actions rather than transferring files by hand.
 
 ## A note on styling
 
