@@ -1,0 +1,47 @@
+name: Deploy plugin
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: PHP syntax
+        run: |
+          find . -name '*.php' \
+            -not -path './node_modules/*' \
+            -not -path './.git/*' \
+            -print0 | xargs -0 -n1 php -l
+      - name: Reliability checks
+        run: |
+          php tests/reliability.php
+          php tests/reliability.php --without-acf
+
+  deploy:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Sync via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          server-dir: /public_html/wp-content/plugins/rm-blocks/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.cursor/**
+            **/.scratch/**
+            **/.ftp-deploy-sync-state.json
+            **/tests/**
+            **/docs/**
