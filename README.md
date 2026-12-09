@@ -68,7 +68,7 @@ Pushing `main` (or running the Deploy plugin workflow by hand) uploads the plugi
 
 ## A note on styling
 
-I built these blocks alongside my `rm-portfolio` theme. The theme provides the layout, typography, spacing, button styles, Work carousel behavior, and Fancybox integration. It also uses the plugin's project card and gallery renderers in its own templates.
+I built these blocks alongside my [RM Portfolio theme](https://github.com/lancemonotone/rm-portfolio). The theme provides the layout, typography, spacing, button styles, Work carousel behavior, and Fancybox integration. It also uses the plugin's project card and gallery renderers in its own templates.
 
 The blocks can be registered with other block-enabled themes, but those themes will need to provide their own styling and any corresponding interactive behavior. I prefer to keep those presentation decisions in the theme rather than have the plugin impose a design.
 
